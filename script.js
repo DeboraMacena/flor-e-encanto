@@ -1,223 +1,271 @@
-// ── CURSOR CUSTOMIZADO ──
-document.body.classList.add('custom-cursor');
+document.addEventListener('DOMContentLoaded', () => {
 
-const cursor = document.getElementById('cursor');
-const ring   = document.getElementById('cursorRing');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  // ── Carrinho ──────────────────────────────────────────────
+  const cart = [];
 
-function updateCursor() {
-  cursor.style.left = `${mouseX}px`;
-  cursor.style.top  = `${mouseY}px`;
-  ringX += (mouseX - ringX) * 0.2;
-  ringY += (mouseY - ringY) * 0.2;
-  ring.style.left = `${ringX}px`;
-  ring.style.top  = `${ringY}px`;
-  requestAnimationFrame(updateCursor);
-}
-
-document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-updateCursor();
-
-document.querySelectorAll('button, a, .prod-card, .cat-pill').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '18px'; cursor.style.height = '18px';
-    ring.style.width   = '52px'; ring.style.height   = '52px';
-    ring.style.opacity = '.25';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px'; cursor.style.height = '10px';
-    ring.style.width   = '36px'; ring.style.height   = '36px';
-    ring.style.opacity = '.5';
-  });
-});
-
-// ── TOAST ──
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2500);
-}
-
-// ── DELEGAÇÃO DE CLIQUES: data-toast e data-scroll-to num único handler ──
-document.addEventListener('click', e => {
-  const toastEl = e.target.closest('[data-toast]');
-  if (toastEl) { showToast(toastEl.dataset.toast); return; }
-
-  const scrollEl = e.target.closest('[data-scroll-to]');
-  if (scrollEl) {
-    e.preventDefault();
-    document.getElementById(scrollEl.dataset.scrollTo)?.scrollIntoView({ behavior: 'smooth' });
-  }
-});
-
-// ── HAMBURGER / NAV MOBILE ──
-const navbar    = document.getElementById('navbar');
-const navBurger = document.getElementById('navBurger');
-
-navBurger?.addEventListener('click', () => {
-  const isOpen = navbar.classList.toggle('open');
-  navBurger.setAttribute('aria-expanded', String(isOpen));
-  navBurger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
-});
-
-// Fecha ao clicar em um link do menu
-document.querySelector('.nav-links')?.addEventListener('click', e => {
-  if (e.target.closest('a')) closeNav();
-});
-
-// Fecha ao clicar fora
-document.addEventListener('click', e => {
-  if (navbar.classList.contains('open') && !navbar.contains(e.target)) closeNav();
-});
-
-function closeNav() {
-  navbar.classList.remove('open');
-  navBurger?.setAttribute('aria-expanded', 'false');
-  navBurger?.setAttribute('aria-label', 'Abrir menu');
-}
-
-// ── NAV STICKY ──
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', scrollY > 40);
-});
-
-// ── SCROLL REVEAL ──
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObs.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-// ── FILTRO DE CATEGORIAS (com fade) ──
-document.querySelector('.cats-row')?.addEventListener('click', e => {
-  const btn = e.target.closest('.cat-pill');
-  if (!btn) return;
-
-  document.querySelectorAll('.cat-pill').forEach(c => {
-    c.classList.remove('active');
-    c.setAttribute('aria-pressed', 'false');
-  });
-  btn.classList.add('active');
-  btn.setAttribute('aria-pressed', 'true');
-
-  const cat = btn.dataset.cat;
-
-  document.querySelectorAll('.prod-card').forEach(card => {
-    const match = cat === 'todos' || card.dataset.category === cat;
-    if (match) {
-      showCard(card);
-    } else {
-      hideCard(card);
-    }
-  });
-});
-
-function showCard(card) {
-  card.style.display = '';
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    card.style.opacity   = '1';
-    card.style.transform = '';
-  }));
-}
-
-function hideCard(card) {
-  card.style.opacity   = '0';
-  card.style.transform = 'scale(0.95)';
-  setTimeout(() => { card.style.display = 'none'; }, 300);
-}
-
-// ── MODAL ──
-function openModal({ name, emoji, desc, price, tag }) {
-  const modal = document.getElementById('modal');
-  document.getElementById('modal-emoji').textContent = emoji;
-  document.getElementById('modal-title').textContent = name;
-  document.getElementById('modal-desc').textContent  = desc;
-  document.getElementById('modal-price').textContent = price;
-  document.getElementById('modal-tag').textContent   = tag;
-  document.getElementById('modal-btn').onclick = () => {
-    showToast(`✅ ${name} adicionado!`);
-    closeModal();
-  };
-  modal.classList.add('open');
-  document.querySelector('.modal-close-btn').focus();
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
-}
-
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.prod-overlay-btn[data-modal-name]');
-  if (!btn) return;
-  openModal({
-    name:  btn.dataset.modalName,
-    emoji: btn.dataset.modalEmoji,
-    desc:  btn.dataset.modalDesc,
-    price: btn.dataset.modalPrice,
-    tag:   btn.dataset.modalTag,
-  });
-});
-
-document.getElementById('modal')?.addEventListener('click', e => {
-  if (e.target.id === 'modal') closeModal();
-});
-
-document.querySelector('.modal-close-btn')?.addEventListener('click', closeModal);
-
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeModal(); closeNav(); }
-});
-
-// ── FORMULÁRIO DE CONTATO ──
-document.getElementById('contact-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!validateForm(e.target)) return;
-  showToast('✅ Mensagem enviada! Retornaremos em breve.');
-  e.target.reset();
-  e.target.querySelectorAll('.form-row').forEach(row => row.classList.remove('has-error'));
-});
-
-function validateForm(form) {
-  let valid = true;
-  let firstError = null;
-
-  // Campos obrigatórios
-  form.querySelectorAll('[required]').forEach(field => {
-    const row   = field.closest('.form-row');
-    const errEl = row.querySelector('.form-error');
-    if (!field.value.trim()) {
-      row.classList.add('has-error');
-      if (errEl) errEl.textContent = 'Este campo é obrigatório.';
-      if (!firstError) firstError = field;
-      valid = false;
-    } else {
-      row.classList.remove('has-error');
-      if (errEl) errEl.textContent = '';
-    }
-  });
-
-  // Validação de formato: e-mail ou telefone
-  const contactField = form.querySelector('#cf-contact');
-  if (contactField?.value.trim()) {
-    const val     = contactField.value.trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-    const isPhone = /^[\d\s()\-+]{8,}$/.test(val);
-    if (!isEmail && !isPhone) {
-      const row   = contactField.closest('.form-row');
-      const errEl = row.querySelector('.form-error');
-      row.classList.add('has-error');
-      if (errEl) errEl.textContent = 'Informe um e-mail ou telefone válido.';
-      if (!firstError) firstError = contactField;
-      valid = false;
-    }
+  function formatPrice(value) {
+    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
 
-  firstError?.focus();
-  return valid;
-}
+  function getCartItem(id) {
+    return cart.find(item => item.id === id);
+  }
+
+  function addToCart(id, name, price, emoji) {
+    const existing = getCartItem(id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id, name, price, emoji, qty: 1 });
+    }
+    renderCart();
+    openCart();
+  }
+
+  function removeFromCart(id) {
+    const idx = cart.findIndex(item => item.id === id);
+    if (idx !== -1) cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function updateQty(id, delta) {
+    const item = getCartItem(id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else renderCart();
+  }
+
+  function getTotal() {
+    return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  }
+
+  function renderCart() {
+    const cartItemsEl  = document.getElementById('cart-items');
+    const cartEmptyEl  = document.getElementById('cart-empty');
+    const cartFooterEl = document.getElementById('cart-footer');
+    const cartTotalEl  = document.getElementById('cart-total-value');
+    const cartBadgeEl  = document.getElementById('cart-badge');
+    const cartBtnEl    = document.getElementById('cart-btn');
+
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+    // Atualiza badge
+    cartBadgeEl.textContent = totalQty;
+    cartBadgeEl.classList.toggle('visible', totalQty > 0);
+    cartBtnEl.setAttribute('aria-label',
+      `Abrir carrinho (${totalQty} ${totalQty === 1 ? 'item' : 'itens'})`);
+
+    if (cart.length === 0) {
+      cartItemsEl.style.display  = 'none';
+      cartFooterEl.style.display = 'none';
+      cartEmptyEl.style.display  = 'flex';
+      return;
+    }
+
+    cartItemsEl.style.display  = 'block';
+    cartFooterEl.style.display = 'block';
+    cartEmptyEl.style.display  = 'none';
+
+    cartItemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-emoji" role="img" aria-label="${item.name}">${item.emoji}</div>
+        <div class="cart-item-info">
+          <p class="cart-item-name">${item.name}</p>
+          <p class="cart-item-price">${formatPrice(item.price * item.qty)}</p>
+        </div>
+        <div class="cart-item-controls">
+          <div class="qty-controls">
+            <button class="qty-btn" aria-label="Diminuir quantidade"
+                    data-id="${item.id}" data-delta="-1">−</button>
+            <span class="qty-value" aria-label="Quantidade: ${item.qty}">${item.qty}</span>
+            <button class="qty-btn" aria-label="Aumentar quantidade"
+                    data-id="${item.id}" data-delta="1">+</button>
+          </div>
+          <button class="cart-item-remove"
+                  data-id="${item.id}"
+                  aria-label="Remover ${item.name}">Remover</button>
+        </div>
+      </div>
+    `).join('');
+
+    cartTotalEl.textContent = formatPrice(getTotal());
+
+    // Eventos dos botões de quantidade e remoção
+    cartItemsEl.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', () => updateQty(btn.dataset.id, parseInt(btn.dataset.delta)));
+    });
+    cartItemsEl.querySelectorAll('.cart-item-remove').forEach(btn => {
+      btn.addEventListener('click', () => removeFromCart(btn.dataset.id));
+    });
+
+    // Link do WhatsApp com resumo do pedido
+    const lines = cart.map(i => `${i.qty}x ${i.name} (${formatPrice(i.price)})`).join('%0A');
+    const total = `%0A%0ATotal: ${formatPrice(getTotal())}`;
+    document.getElementById('cart-whatsapp').href =
+      `https://wa.me/5511999999999?text=Ol%C3%A1! Gostaria de fazer um pedido:%0A${lines}${total}`;
+  }
+
+  function openCart() {
+    const panel = document.getElementById('cart-panel');
+    const overlay = document.getElementById('cart-overlay');
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    const panel = document.getElementById('cart-panel');
+    const overlay = document.getElementById('cart-overlay');
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  // Abre e fecha o carrinho
+  document.getElementById('cart-btn').addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+  // Fecha o carrinho com Esc
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  // Botões "Adicionar ao carrinho" dos cards
+  document.querySelectorAll('.product-add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.product-card');
+      addToCart(
+        card.dataset.id,
+        card.dataset.name,
+        parseFloat(card.dataset.price),
+        card.dataset.emoji
+      );
+    });
+  });
+
+  // Render inicial (estado vazio)
+  renderCart();
+
+  // ── Cursor customizado (somente em dispositivos com mouse) ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  // ── Nav: estilo ao rolar ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Menu hamburguer (mobile) ──
+  const hamburger = document.getElementById('nav-hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Abrir menu');
+    });
+  });
+
+  // ── Animações de entrada ao rolar ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Filtro de produtos ──
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // ── Carrossel de depoimentos ──
+  const testimonials = [
+    {
+      quote: '"O buquê chegou ainda mais lindo do que esperava. Minha namorada ficou emocionada — a embalagem, o aroma, tudo perfeito. Com certeza voltarei sempre."',
+      author: '— Marcos Oliveira · São Paulo'
+    },
+    {
+      quote: '"Encomendei para o casamento da minha irmã e superou todas as expectativas. Os arranjos eram de tirar o fôlego. Toda a família ficou encantada."',
+      author: '— Ana Lima · Santo André'
+    },
+    {
+      quote: '"Presente perfeito para o Dia das Mães. Minha mãe chorou de emoção quando viu o arranjo. A Flor & Encanto transformou um momento em memória eterna."',
+      author: '— Juliana Castro · São Bernardo'
+    }
+  ];
+
+  let currentT = 0;
+  let autoPlay;
+
+  function changeTestimonial(idx) {
+    currentT = idx;
+    const t = testimonials[idx];
+    const wrap = document.getElementById('testimonial-text');
+    wrap.style.opacity = '0';
+    wrap.style.transition = 'opacity 0.3s';
+    setTimeout(() => {
+      wrap.innerHTML = `
+        <blockquote class="testimonial-quote">${t.quote}</blockquote>
+        <cite class="testimonial-author">${t.author}</cite>
+      `;
+      wrap.style.opacity = '1';
+    }, 300);
+    document.querySelectorAll('.t-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  function startAutoPlay() {
+    clearInterval(autoPlay);
+    autoPlay = setInterval(() => changeTestimonial((currentT + 1) % testimonials.length), 5000);
+  }
+
+  document.querySelectorAll('.t-dot').forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      changeTestimonial(i);
+      startAutoPlay();
+    });
+  });
+
+  startAutoPlay();
+
+  // ── Ano dinâmico no footer ──
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+});

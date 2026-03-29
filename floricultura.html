@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flor & Encanto — Floricultura Artesanal</title>
+  <meta name="description" content="Floricultura artesanal em São Paulo. Arranjos feitos à mão com flores frescas selecionadas. Entrega no mesmo dia para São Paulo e Grande SP.">
+  <meta property="og:title" content="Flor & Encanto — Floricultura Artesanal">
+  <meta property="og:description" content="Arranjos cuidadosamente criados à mão, com flores frescas selecionadas e entregues com a delicadeza que cada momento merece.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ── Cabeçalho e navegação ── -->
+  <header>
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#" class="nav-logo">Flor <span>&</span> Encanto</a>
+      <ul class="nav-links" id="nav-links-list">
+        <li><a href="#colecao">Coleção</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="cart-btn" class="nav-cart-btn"
+                aria-label="Abrir carrinho (0 itens)"
+                aria-controls="cart-panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge" aria-hidden="true">0</span>
+        </button>
+
+        <button id="nav-hamburger" class="nav-hamburger"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="nav-links-list">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section class="hero" aria-labelledby="hero-titulo">
+
+      <div class="hero-left">
+        <p class="hero-tag" aria-hidden="true">Floricultura Artesanal · São Paulo</p>
+        <h1 id="hero-titulo" class="hero-title">
+          Flores que<br>contam <em>histórias</em><br>de amor
+        </h1>
+        <p class="hero-sub">
+          Arranjos cuidadosamente criados à mão, com flores frescas selecionadas
+          e entregues com a delicadeza que cada momento merece.
+        </p>
+        <div class="hero-btns">
+          <a href="#colecao" class="btn-primary">Explorar Coleção</a>
+          <a href="#contato" class="btn-outline">Falar Conosco</a>
+        </div>
+        <p class="hero-scroll" aria-hidden="true">Rolar para ver mais</p>
+      </div>
+
+      <!-- Lado direito: puramente decorativo -->
+      <div class="hero-right" aria-hidden="true">
+        <span class="hero-bg-text">flores</span>
+        <div class="float-el float-el-1"></div>
+        <div class="float-el float-el-2"></div>
+        <div class="float-el float-el-3"></div>
+        <div class="hero-badge hero-badge-1">
+          <span class="hero-badge-icon">🌸</span>
+          <div>
+            <strong>Entrega hoje</strong>
+            <small>São Paulo e Grande SP</small>
+          </div>
+        </div>
+        <div class="hero-badge hero-badge-2">
+          <span class="hero-badge-icon">⭐</span>
+          <div>
+            <strong>4.9 / 5</strong>
+            <small>+800 avaliações</small>
+          </div>
+        </div>
+        <div class="hero-card-wrap">
+          <div class="hero-card">
+            <div class="hero-card-badge">★ Destaque</div>
+            <span class="hero-card-flower">🌹</span>
+            <h3>Buquê Eterno</h3>
+            <p>12 rosas vermelhas premium com embalagem exclusiva</p>
+            <span class="price">R$ 189,90</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Faixa marquee decorativa ── -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Entrega no mesmo dia</span><span class="dot">✦</span>
+        <span>Flores frescas selecionadas</span><span class="dot">✦</span>
+        <span>Arranjos artesanais únicos</span><span class="dot">✦</span>
+        <span>São Paulo e Grande SP</span><span class="dot">✦</span>
+        <span>Presentes corporativos</span><span class="dot">✦</span>
+        <span>Casamentos e eventos</span><span class="dot">✦</span>
+        <span>Entrega no mesmo dia</span><span class="dot">✦</span>
+        <span>Flores frescas selecionadas</span><span class="dot">✦</span>
+        <span>Arranjos artesanais únicos</span><span class="dot">✦</span>
+        <span>São Paulo e Grande SP</span><span class="dot">✦</span>
+        <span>Presentes corporativos</span><span class="dot">✦</span>
+        <span>Casamentos e eventos</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ── Coleção de produtos ── -->
+    <section class="collection" id="colecao" aria-labelledby="colecao-titulo">
+
+      <header class="collection-header reveal">
+        <h2 id="colecao-titulo">Nossa <em>Coleção</em></h2>
+        <div class="filter-tabs" role="group" aria-label="Filtrar por categoria">
+          <button class="filter-tab active" data-filter="all">Todos</button>
+          <button class="filter-tab" data-filter="buques">Buquês</button>
+          <button class="filter-tab" data-filter="arranjos">Arranjos</button>
+          <button class="filter-tab" data-filter="plantas">Plantas</button>
+        </div>
+      </header>
+
+      <ul class="products-grid" id="products-grid">
+
+        <li class="product-card reveal" data-cat="buques" data-id="buque-eterno" data-name="Buquê Eterno" data-price="189.90" data-emoji="🌹">
+          <figure class="product-img-wrap">
+            <div class="product-tag">Mais Vendido</div>
+            <span class="product-emoji" role="img" aria-label="Rosa vermelha">🌹</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Buquê Eterno</h3>
+            <p>12 rosas vermelhas premium com embalagem exclusiva artesanal</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 189,90</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+        <li class="product-card reveal reveal-delay-1" data-cat="arranjos" data-id="jardim-caixa" data-name="Jardim em Caixa" data-price="240.00" data-emoji="🌸">
+          <figure class="product-img-wrap">
+            <span class="product-emoji" role="img" aria-label="Flor de cerejeira">🌸</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Jardim em Caixa</h3>
+            <p>Mix de flores da estação em caixa de madeira rústica personalizada</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 240,00</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+        <li class="product-card reveal reveal-delay-2" data-cat="buques" data-id="encanto-pastel" data-name="Encanto Pastel" data-price="165.00" data-emoji="💐">
+          <figure class="product-img-wrap">
+            <div class="product-tag">Novo</div>
+            <span class="product-emoji" role="img" aria-label="Buquê de flores">💐</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Encanto Pastel</h3>
+            <p>Buquê com tulipas, ranúnculos e peônias em tons suaves e românticos</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 165,00</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+        <li class="product-card reveal reveal-delay-3" data-cat="plantas" data-id="verde-eterno" data-name="Verde Eterno" data-price="120.00" data-emoji="🌿">
+          <figure class="product-img-wrap">
+            <span class="product-emoji" role="img" aria-label="Folhagem verde">🌿</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Verde Eterno</h3>
+            <p>Suculentas e plantas tropicais em vaso de cerâmica artesanal exclusivo</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 120,00</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+        <li class="product-card reveal reveal-delay-1" data-cat="buques" data-id="luxo-tropical" data-name="Luxo Tropical" data-price="320.00" data-emoji="🌺">
+          <figure class="product-img-wrap">
+            <div class="product-tag">Exclusivo</div>
+            <span class="product-emoji" role="img" aria-label="Flor tropical">🌺</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Luxo Tropical</h3>
+            <p>Orquídeas e heliconias exóticas com folhagem verde selecionada</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 320,00</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+        <li class="product-card reveal reveal-delay-2" data-cat="arranjos" data-id="sol-verao" data-name="Sol de Verão" data-price="98.00" data-emoji="🌼">
+          <figure class="product-img-wrap">
+            <span class="product-emoji" role="img" aria-label="Girassol">🌼</span>
+            <div class="product-overlay"><span>Ver Detalhes</span></div>
+          </figure>
+          <div class="product-info">
+            <h3>Sol de Verão</h3>
+            <p>Girassóis e margaridas em arranjo alegre com palha e laço de linho</p>
+            <footer class="product-footer">
+              <span class="product-price">R$ 98,00</span>
+              <button class="product-add" aria-label="Adicionar ao carrinho">+</button>
+            </footer>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ── Sobre ── -->
+    <section class="about-strip" id="sobre" aria-labelledby="sobre-titulo">
+
+      <div class="about-visual" aria-hidden="true">
+        <div class="about-visual-inner">
+          <div class="about-tile reveal">🌹</div>
+          <div class="about-tile reveal reveal-delay-1">🌸</div>
+          <div class="about-tile reveal reveal-delay-2">💐</div>
+          <div class="about-tile reveal reveal-delay-3"></div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="section-label reveal" aria-hidden="true">Nossa História</p>
+        <h2 id="sobre-titulo" class="reveal">Feito com <em>amor</em><br>desde 2010</h2>
+        <p class="reveal">
+          Somos uma floricultura artesanal nascida em São Paulo com a missão de transformar
+          momentos comuns em memórias inesquecíveis. Cada arranjo é criado à mão com flores
+          frescas, escolhidas uma a uma nas melhores casas de flores da cidade.
+        </p>
+        <p class="reveal">
+          Acreditamos que flores têm o poder de comunicar o que as palavras não conseguem —
+          e é por isso que tratamos cada pedido como se fosse único, porque realmente é.
+        </p>
+        <div class="about-stats reveal">
+          <div>
+            <span class="stat-num">14+</span>
+            <span class="stat-label">Anos de amor</span>
+          </div>
+          <div>
+            <span class="stat-num">8k</span>
+            <span class="stat-label">Arranjos criados</span>
+          </div>
+          <div>
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Artesanal</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Depoimentos ── -->
+    <section class="testimonial-section" aria-label="Depoimentos de clientes">
+      <div class="testimonials-wrap">
+        <p class="testimonial-label" aria-hidden="true">Depoimentos</p>
+        <div id="testimonial-text" aria-live="polite">
+          <blockquote class="testimonial-quote">
+            "O buquê chegou ainda mais lindo do que esperava. Minha namorada ficou emocionada
+            — a embalagem, o aroma, tudo perfeito. Com certeza voltarei sempre."
+          </blockquote>
+          <cite class="testimonial-author">— Marcos Oliveira · São Paulo</cite>
+        </div>
+        <div class="testimonial-dots" role="group" aria-label="Navegar entre depoimentos">
+          <button class="t-dot active" aria-label="Depoimento 1"></button>
+          <button class="t-dot" aria-label="Depoimento 2"></button>
+          <button class="t-dot" aria-label="Depoimento 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Processo ── -->
+    <section class="process-section" id="processo" aria-labelledby="processo-titulo">
+      <header class="process-header">
+        <p class="section-label" aria-hidden="true">Como Funciona</p>
+        <h2 id="processo-titulo">Do campo até <em>você</em></h2>
+      </header>
+      <ol class="process-grid">
+        <li class="process-step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <span class="step-icon" role="img" aria-label="Semente">🌱</span>
+          <h4>Seleção</h4>
+          <p>Escolhemos as flores mais frescas diretamente dos melhores produtores.</p>
+        </li>
+        <li class="process-step reveal reveal-delay-1">
+          <span class="step-num" aria-hidden="true">02</span>
+          <span class="step-icon" role="img" aria-label="Tesoura">✂️</span>
+          <h4>Criação</h4>
+          <p>Nossos floristas criam à mão cada arranjo com técnica e carinho.</p>
+        </li>
+        <li class="process-step reveal reveal-delay-2">
+          <span class="step-num" aria-hidden="true">03</span>
+          <span class="step-icon" role="img" aria-label="Presente">🎁</span>
+          <h4>Embalagem</h4>
+          <p>Embalagem artesanal exclusiva que protege e encanta ao mesmo tempo.</p>
+        </li>
+        <li class="process-step reveal reveal-delay-3">
+          <span class="step-num" aria-hidden="true">04</span>
+          <span class="step-icon" role="img" aria-label="Caminhão de entrega">🚚</span>
+          <h4>Entrega</h4>
+          <p>Entregamos com cuidado no mesmo dia para São Paulo e Grande SP.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ── CTA / Contato ── -->
+    <section class="cta-section" id="contato" aria-labelledby="cta-titulo">
+      <div>
+        <p class="cta-label" aria-hidden="true">Pronta para encantar</p>
+        <h2 id="cta-titulo">Faça um pedido <em>especial</em><br>para alguém especial</h2>
+      </div>
+      <div class="cta-btns">
+        <a href="https://wa.me/5511999999999" class="btn-primary">WhatsApp</a>
+        <a href="mailto:ola@florencanto.com.br" class="btn-outline">E-mail</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Rodapé ── -->
+  <footer id="site-footer">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#" class="logo">Flor <span>&</span> Encanto</a>
+        <p>Floricultura artesanal em São Paulo. Criando momentos especiais desde 2010
+           com flores frescas e muito amor em cada arranjo.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Coleção">
+        <h5>Coleção</h5>
+        <ul>
+          <li><a href="#">Buquês</a></li>
+          <li><a href="#">Arranjos</a></li>
+          <li><a href="#">Plantas</a></li>
+          <li><a href="#">Casamentos</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Empresa">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Processo</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Parceiros</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Contato">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="https://wa.me/5511999999999">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="mailto:ola@florencanto.com.br">E-mail</a></li>
+          <li><a href="#">São Paulo, SP</a></li>
+        </ul>
+      </nav>
+
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footer-year"></span> Flor &amp; Encanto. Todos os direitos reservados.</p>
+      <p>Feito com <span role="img" aria-label="flor">🌹</span> em São Paulo</p>
+    </div>
+  </footer>
+
+  <!-- ── Carrinho ── -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <aside id="cart-panel" class="cart-panel"
+         aria-label="Carrinho de compras"
+         aria-hidden="true">
+
+    <header class="cart-header">
+      <h2 class="cart-title">Meu Carrinho</h2>
+      <button id="cart-close" class="cart-close" aria-label="Fechar carrinho">✕</button>
+    </header>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div id="cart-empty" class="cart-empty">
+      <span role="img" aria-label="Flor">🌸</span>
+      <p>Seu carrinho está vazio</p>
+      <small>Adicione flores para começar</small>
+    </div>
+
+    <footer id="cart-footer" class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-value">R$ 0,00</span>
+      </div>
+      <a id="cart-whatsapp" href="#" class="btn-primary cart-checkout">
+        Finalizar via WhatsApp
+      </a>
+    </footer>
+
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
